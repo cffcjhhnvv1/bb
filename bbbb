@@ -1,0 +1,2563 @@
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+
+-- ================ 1.5.弹窗窗口显示 ================
+        WindUI:Popup({
+            Title = "👑尊贵的"..game.Players.LocalPlayer.DisplayName.."用户",
+            Icon = "info",
+            Content = "欢迎使用FLOKIV2",
+            Buttons = {
+                {
+                    Title = "取消",
+                    Callback = function() end,
+                    Variant = "Tertiary",
+                },
+                {
+                    Title = "执行",
+                    Icon = "arrow-right",
+                    Callback = function() 
+                        DDZX = true 
+                    end,
+                    Variant = "Primary",
+                }   
+            }
+        })
+
+        repeat
+            wait()
+        until DDZX       
+
+-- ================ 2.Ul背景…… ================
+local Window = WindUI:CreateWindow({
+        Title = "FLOKIV2<font color='#00FF00'>1.5</font>",
+        Icon = "rbxassetid://100506328272684",-- =  =背景右上角的图片
+        IconTransparency = 0.5,
+        IconThemed = true,
+        Author = "作者:ADF",-- = 名字 =
+        Folder = "CloudHub",
+        Size = UDim2.fromOffset(400, 300),-- = 背景大小 =
+        Transparent = true,
+        Theme = "Light",
+        User = {
+            Enabled = true,
+            Callback = function() print("clicked") end,
+            Anonymous = false
+        },
+        SideBarWidth = 200,
+        ScrollBarEnabled = true,
+        Background = "rbxassetid://126461954574547"-- = 背景图ID =
+    })
+    
+-- ================ 3.窗口显示 ================
+        Window:EditOpenButton({
+            Title = " FLOKIV2",
+            Icon = "sword",
+            CornerRadius = UDim.new(0, 16),
+            StrokeThickness = 2,
+            Color = ColorSequence.new(Color3.fromHex("FF0F7B"), Color3.fromHex("F89B29")),
+            Draggable = true
+        })
+
+-- ================ 标题 ================
+
+Window:Tag({
+    Title = "v1.5FLOKIV2",
+    Color = Color3.fromHex("#30ff6a")
+})
+
+
+
+Window:Tag({
+        Title = "FLOKIV2版", -- 标签汉化
+        Color = Color3.fromHex("#315dff")
+    })
+    local TimeTag = Window:Tag({
+        Title = "正在更新",
+        Color = Color3.fromHex("#000000")
+    })
+
+local Tabs = {
+    Main = Window:Section({ Title = "火箭发射", Opened = true }),
+    gn = Window:Section({ Title = "远程购买", Opened = true }),    
+}
+
+local TabHandles = {
+  YI = Tabs.Main:Tab({ Title = "信息roblox", Icon = "layout-grid" }),
+  Q = Tabs.Main:Tab({ Title = "传送或收集", Icon = "layout-grid" }),
+  W = Tabs.gn:Tab({ Title = "传送岛", Icon = "layout-grid" }),  
+  T = Tabs.gn:Tab({ Title = "自定义Ul", Icon = "layout-grid" }),       
+}
+
+Toggle = TabHandles.Q:Toggle({
+    Title = "自动收集燃料",
+    Value = false,    
+    Callback = function(ARL)         
+   
+          isFuelScoopEnabled = ARL while true do wait() if isFuelScoopEnabled then for i, h in pairs(game.Players.LocalPlayer.Character:GetChildren()) do if h:IsA("Tool") and h.Name == "FuelScoop" then h:Activate() end end end end
+
+    end
+})
+    
+Button = TabHandles.Q:Button({
+    Title = "登上火箭",
+    Value = false,    
+    Callback = function(state) 
+        game:GetService("ReplicatedStorage"):WaitForChild("BoardRocket"):FireServer()
+                
+        WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+                 
+    end
+})                 
+   
+Button = TabHandles.Q:Button({
+    Title = "传送发射台",
+    Value = false,    
+    Callback = function(state) 
+               game:GetService("ReplicatedStorage"):WaitForChild("RemovePlayer"):FireServer()
+               
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})               
+                          
+    end
+})       
+   
+Button = TabHandles.W:Button({
+    Title = "白云岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-76.13252258300781, 170.55825805664062, -60.4516716003418)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "漂浮岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-66.51714324951172, 720.4866333007812, -5.391753196716309)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "卫星岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-34.2462043762207, 1429.4990234375, 1.3739361763000488)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "蜜蜂迷宫岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(6.5361199378967285, 3131.249267578125, -29.759048461914062)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "月球人援救岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-7.212917804718018, 5016.341796875, -19.815933227539062)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "暗物质岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(68.43186950683594, 6851.94091796875, 7.890637397766113)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "太空岩石岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(49.92888641357422, 8942.955078125, 8.674375534057617)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "零号火星岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(54.44503402709961, 11270.0927734375, -1.273137092590332)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "太空水晶岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-11.579089164733887, 15295.6318359375, -27.54974365234375)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "月球浆果岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-14.601255416870117, 18410.9609375, 0.9418511986732483)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+            
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "铺路实岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-3.272758960723877, 22539.494140625, 63.283935546875)
+             
+    end
+})
+    
+Button = TabHandles.W:Button({
+    Title = "流星岛",
+    Value = false,    
+    Callback = function(state)         
+   
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-45.515689849853516, 27961.560546875, -7.358333110809326)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+             
+    end
+})
+   
+Button = TabHandles.W:Button({
+    Title = "升级岛",
+    Value = false,    
+    Callback = function(state)         
+   r.HumanoidRootPart.CFrame = CFrame.new(-2.7595248222351074, 33959.98828125, 53.93095397949219)
+
+WindUI:Notify({
+    Title = "通知",
+    Content = "加载成功",
+    Duration = 3, -- 3 seconds
+    Icon = "layout-grid",
+})
+             
+    end
+})
+
+
+local Button = TabHandles.T:Button({
+    Title = "自定义界面",
+    Desc = "个性化您的体验",
+    Image = "palette",
+    ImageSize = 20,
+    Color = "White"
+})
+
+local themes = {}
+for themeName, _ in pairs(WindUI:GetThemes()) do
+    table.insert(themes, themeName)
+end
+table.sort(themes)
+
+local themeDropdown = TabHandles.T:Dropdown({
+    Title = "主题选择",
+    Values = themes,
+    Value = "Dark",
+    Callback = function(theme)
+        WindUI:SetTheme(theme)
+        WindUI:Notify({
+            Title = "主题应用",
+            Content = theme,
+            Icon = "palette",
+            Duration = 2
+        })
+    end
+})
+
+local transparencySlider = TabHandles.T:Slider({
+    Title = "透明度",
+    Value = { 
+        Min = 0,
+        Max = 1,
+        Default = 0.2,
+    },
+    Step = 0.1,
+    Callback = function(value)
+        Window:ToggleTransparency(tonumber(value) > 0)
+        WindUI.TransparencyValue = tonumber(value)
+    end
+})
+
+TabHandles.T:Toggle({
+    Title = "启用黑色主题",
+    Desc = "使用黑色调主题方案",
+    Value = true,
+    Callback = function(state)
+        WindUI:SetTheme(state and "Dark" or "Light")
+        themeDropdown:Select(state and "Dark" or "Light")
+    end
+})
+
+
+TabHandles.T:Button({
+    Title = "创建新主题",
+    Icon = "plus",
+    Callback = function()
+        Window:Dialog({
+            Title = "创建主题",
+            Content = "此功能很快就会推出",
+            Buttons = {
+                {
+                    Title = "确认",
+                    Variant = "Primary"
+                }
+            }
+        })
+    end
+})
+
+TabHandles.T:Paragraph({
+    Title = "配置管理",
+    Desc = "保存你的设置",
+    Image = "save",
+    ImageSize = 20,
+    Color = "White"
+})
+
+local configName = "default"
+local configFile = nil
+local MyPlayerData = {
+    name = "Player1",
+    level = 1,
+    inventory = { "sword", "shield", "potion" }
+}
+
+TabHandles.T:Input({
+    Title = "配置名称",
+    Value = configName,
+    Callback = function(value)
+        configName = value
+    end
+})
+
+local ConfigManager = Window.ConfigManager
+if ConfigManager then
+    ConfigManager:Init(Window)
+    
+TabHandles.T:Button({
+        Title = "保存配置",
+        Icon = "save",
+        Variant = "Primary",
+        Callback = function()
+            configFile = ConfigManager:CreateConfig(configName)
+            
+            configFile:Register("featureToggle", featureToggle)
+            configFile:Register("intensitySlider", intensitySlider)
+            configFile:Register("modeDropdown", modeDropdown)
+            configFile:Register("themeDropdown", themeDropdown)
+            configFile:Register("transparencySlider", transparencySlider)
+            
+            configFile:Set("playerData", MyPlayerData)
+            configFile:Set("lastSave", os.date("%Y-%m-%d %H:%M:%S"))
+            
+            if configFile:Save() then
+                WindUI:Notify({ 
+                    Title = "保存配置", 
+                    Content = "保存为："..configName,
+                    Icon = "check",
+                    Duration = 3
+                })
+            else
+                WindUI:Notify({ 
+                    Title = "错误", 
+                    Content = "保存失败",
+                    Icon = "x",
+                    Duration = 3
+                })
+            end
+        end
+    })
+
+    TabHandles.T:Button({
+        Title = "加载配置",
+        Icon = "folder",
+        Callback = function()
+            configFile = ConfigManager:CreateConfig(configName)
+            local loadedData = configFile:Load()
+            
+            if loadedData then
+                if loadedData.playerData then
+                    MyPlayerData = loadedData.playerData
+                end
+                
+                local lastSave = loadedData.lastSave or "Unknown"
+                WindUI:Notify({ 
+                    Title = "加载配置", 
+                    Content = "正在加载："..configName.."\n上次保存："..lastSave,
+                    Icon = "refresh-cw",
+                    Duration = 5
+                })
+                
+                Button = TabHandles.Elements:Button({
+                    Title = "玩家数据",
+                    Desc = string.format("名字: %s\n等级: %d\n库存: %s", 
+                        MyPlayerData.name, 
+                        MyPlayerData.level, 
+                        table.concat(MyPlayerData.inventory, ", "))
+                })
+            else
+                WindUI:Notify({ 
+                    Title = "错误", 
+                    Content = "加载失败",
+                    Icon = "x",
+                    Duration = 3
+                })
+            end
+        end
+    })
+else
+    TabHandles.T:Paragraph({
+        Title = "配置管理不可用",
+        Desc = "此功能需要配置管理",
+        Image = "alert-triangle",
+        ImageSize = 20,
+        Color = "White"
+    })
+end
+    
+
+local Tabs = {
+    Main = Window:Section({ Title = "最坚强的战场", Opened = true }),
+    gn = Window:Section({ Title = "功能", Opened = true }),
+    Settings = Window:Section({ Title = "UI设置", Opened = true }),
+    Utilities = Window:Section({ Title = "保存配置", Opened = true })
+}
+
+local TabHandles = {
+    xx = Tabs.Main:Tab({ Title = "游戏信息", Icon = "layout-grid" }),
+    Elements = Tabs.Main:Tab({ Title = "玩家功能", Icon = "layout-grid" }),
+    gn = Tabs.gn:Tab({ Title = "游戏功能", Icon = "layout-grid" }),
+    Appearance = Tabs.Settings:Tab({ Title = "UI外观", Icon = "brush" }),
+    Config = Tabs.Utilities:Tab({ Title = "调整配置", Icon = "settings" })
+}
+
+TabHandles.xx:Paragraph({
+    Title = "您的游戏名称：",
+    Desc = ""..game:GetService("Players").LocalPlayer.DisplayName.."",
+    Buttons = {
+        {
+            Title = "复制您的名称",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard(game:GetService("Players").LocalPlayer.DisplayName)
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Icon = "copy",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Paragraph({
+    Title = "您的游戏用户名：",
+    Desc = ""..game:GetService("Players").LocalPlayer.Name.."",
+    Buttons = {
+        {
+            Title = "复制您的用户名",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard(game:GetService("Players").LocalPlayer.Name)
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Paragraph({
+    Title = "您的用户名ID：",
+    Desc = ""..game:GetService("Players").LocalPlayer.UserId.."",
+    Buttons = {
+        {
+            Title = "复制您的用户名ID",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard(game:GetService("Players").LocalPlayer.UserId)
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Paragraph({
+    Title = "您的账号注册时间（天）：",
+    Desc = ""..game:GetService("Players").LocalPlayer.AccountAge.."",
+    Buttons = {
+        {
+            Title = "复制您的注册时间",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard(game:GetService("Players").LocalPlayer.AccountAge)
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Paragraph({
+    Title = "您所在的服务器名称：",
+    Desc = ""..game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId).Name.."",
+    Buttons = {
+        {
+            Title = "复制您所在的服务器名称",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard(game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId).Name)
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Paragraph({
+    Title = "您所在的服务器ID：",
+    Desc = ""..game.PlaceId.."",
+    Buttons = {
+        {
+            Title = "复制您所在的服务器ID",
+            Icon = "copy",
+            Variant = "Primary",
+            Callback = function() 
+            
+            setclipboard("无法复制")
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功复制！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+
+
+TabHandles.xx:Paragraph({
+    Title = "您的注入器：",
+    Desc = ""..identifyexecutor().."",
+    Image = "rbxassetid://129287693322764",
+    ImageSize = 42, -- default 30
+    Thumbnail = "rbxassetid://94512740386917",
+    ThumbnailSize = 120, -- Thumbnail height
+    Buttons = {
+        {
+            Title = "测试您注入器的UNC",
+            Variant = "Primary",
+            Callback = function() 
+            Window:Dialog({
+            Title = "FLOKIV2",
+            Content = "温馨提示：请勿点击多次，\n否则会造成游戏卡顿!",
+            Icon = "bell",
+            Buttons = {
+                {
+                    Title = "确定",
+                    Variant = "Primary",
+                    Callback = function() 
+                        print("ok")
+                    end,
+                }
+            }
+        })
+            loadstring(game:HttpGet"https://raw.githubusercontent.com/Yungengxin/roblox/refs/heads/main/unc")()
+
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+		WindUI:Notify({
+            Title = "FLOKIV2---提示：",
+            Content = "已成功执行，请在控制台查看UNC！",
+            Icon = "bell",
+            IconThemed = true, -- automatic color icon to theme 
+            Duration = 5,
+        })
+
+            end,
+            Icon = "bird",
+        },
+    }
+})
+
+TabHandles.xx:Code({
+    Title = "没有",
+    Code = [[没有]],
+})
+
+TabHandles.xx:Code({
+    Title = "没有",
+    Code = [[没有]],
+})
+
+local intensitySlider = TabHandles.Elements:Slider({
+    Title = "玩家速度",
+    Desc = "speedwalk",
+    Value = { Min = 0, Max = 1000, Default = 16 },
+    Callback = function(value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = value
+    end
+})
+
+local intensitySlider = TabHandles.Elements:Slider({
+    Title = "玩家速度V2",
+    Desc = "tpwalk",
+    Value = { Min = 0, Max = 10, Default = 0 },
+    Callback = function(value)
+        local tpWalk = {}
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+local teleportDistance = value -- 每次传送的距离
+local isTeleporting = true -- 是否正在传送
+
+-- 禁用所有与移动相关的状态
+local function DisableDefaultMovement()
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Running, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics, false)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+end
+
+-- 启用所有与移动相关的状态
+local function EnableDefaultMovement()
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Running, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics, true)
+    humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, true)
+end
+
+-- 自定义传送函数
+local function Teleport()
+    if not isTeleporting or not rootPart or not humanoid then
+        return
+    end
+
+    -- 获取移动方向
+    local moveDirection = humanoid.MoveDirection
+    if moveDirection.Magnitude == 0 then
+        return -- 如果没有移动方向，则停止传送
+    end
+
+    -- 计算传送向量
+    local teleportVector = moveDirection * teleportDistance
+
+    -- 检测前方是否有障碍物
+    local raycastParams = RaycastParams.new()
+    raycastParams.FilterDescendantsInstances = {character}
+    raycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+
+    local raycastResult = workspace:Raycast(rootPart.Position, teleportVector, raycastParams)
+
+    if raycastResult then
+        -- 如果有障碍物，调整传送向量
+        teleportVector = (raycastResult.Position - rootPart.Position).Unit * teleportDistance
+    end
+
+    -- 更新位置
+    rootPart.CFrame = rootPart.CFrame + teleportVector
+end
+
+-- 控制开关函数
+function tpWalk:Enabled(enabled)
+    isTeleporting = enabled
+    if enabled then DisableDefaultMovement() else EnableDefaultMovement() end
+end
+
+function tpWalk:GetEnabled()
+    return isTeleporting
+end
+
+function tpWalk:SetSpeed(speed)
+    teleportDistance = speed or 0.1
+end
+
+function tpWalk:GetSpeed()
+    return teleportDistance
+end
+
+-- 每帧更新传送
+RunService.Heartbeat:Connect(function()
+    if isTeleporting then
+        Teleport()
+    end
+end)
+
+return tpWalk
+    end
+})
+
+local intensitySlider = TabHandles.Elements:Slider({
+    Title = "玩家跳跃",
+    Desc = "JumpPower",
+    Value = { Min = 0, Max = 1000, Default = 50 },
+    Callback = function(value)
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = value
+    end
+})
+
+local intensitySlider = TabHandles.Elements:Slider({
+    Title = "玩家重力",
+    Desc = "gravity",
+    Value = { Min = 0, Max = 1000, Default = 309 },
+    Callback = function(value)
+        game.Workspace.Gravity = value
+    end
+})
+
+
+
+TabHandles.Elements:Divider()
+
+local featureToggle = TabHandles.Elements:Toggle({
+    Title = "夜视",
+    Desc = "使你的游戏亮度提高",
+    Value = false,
+    Callback = function(state) 
+        if state then
+		    game.Lighting.Ambient = Color3.new(1, 1, 1)
+            else
+		    game.Lighting.Ambient = Color3.new(0, 0, 0)
+            end
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = state and "夜视已开启，若仍不清楚可开启去雾功能" or "夜视已关闭",
+            Icon = state and "check" or "x",
+            Duration = 2
+        })
+    end
+})
+
+xrayEnabled = false
+function xray()
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") and not v.Parent:FindFirstChildWhichIsA("Humanoid") and not v.Parent.Parent:FindFirstChildWhichIsA("Humanoid") then
+            v.LocalTransparencyModifier = xrayEnabled and 0.5 or 0
+        end
+    end
+end
+
+local featureToggle = TabHandles.Elements:Toggle({
+    Title = "地图透视",
+    Desc = "Xray",
+    Value = false,
+    Callback = function(state) 
+        if state then
+		    xrayEnabled = true
+    xray()
+            else
+		    xrayEnabled = false
+    xray()
+            end
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = state and "地图透视已开启，若仍不清楚可开启其他视觉功能" or "地图透视已关闭",
+            Icon = state and "check" or "x",
+            Duration = 2
+        })
+    end
+})
+
+local toggleState = false
+
+game:GetService("Players").LocalPlayer.Idled:connect(function()
+	game:GetService("VirtualUser"):Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+	wait(1)
+	game:GetService("VirtualUser"):Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+end)
+function NoFog()
+    local c = game.Lighting
+    c.FogEnd = 100000
+    for r, v in pairs(c:GetDescendants()) do
+        if v:IsA("Atmosphere") then
+            v:Destroy()
+        end
+    end
+end
+TabHandles.Elements:Button({
+    Title = "去雾",
+    Desc = "一键去除游戏中的雾",
+    Icon = "bell",
+    Callback = function()
+NoFog()
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = "已去雾",
+            Icon = "bell",
+            Duration = 3
+        })
+    end
+})
+TabHandles.Elements:Divider()
+
+TabHandles.Elements:Button({
+    Title = "飞行",
+    Desc = "传统的飞行",
+    Icon = "bell",
+    Callback = function()
+loadstring(game:HttpGet("https://pastebin.com/raw/CPSm1udG"))()
+local Sound = Instance.new("Sound",game:GetService("SoundService"))
+            Sound.SoundId = "rbxassetid://2865227271"
+            Sound:Play()
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = "成功加载飞行",
+            Icon = "bell",
+            Duration = 3
+        })
+    end
+})
+
+local Players = game:GetService("Players")
+            local LocalPlayer = Players.LocalPlayer
+            local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+            local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+            local StarterGui = game:GetService("StarterGui")
+            local RunService = game:GetService("RunService")
+            local TweenService = game:GetService("TweenService")
+            local UserInputService = game:GetService("UserInputService")
+            local VirtualInputManager = game:GetService("VirtualInputManager")
+            local ReplicatedStorage = game:GetService("ReplicatedStorage")
+            local Camera = game:GetService('Workspace').CurrentCamera
+
+            local RunService = game:GetService("RunService")
+            local Players = game:GetService("Players")
+            local LocalPlayer = Players.LocalPlayer
+            local Humanoid
+            local HumanoidRootPart
+
+local function SafeDebugPrint(message)
+                print("[DEBUG] " .. message)
+            end
+
+            local function InitializeHumanoid()
+                local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+                if character then
+                    Humanoid = character:FindFirstChild("Humanoid")
+                    if Humanoid then
+                        HumanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+                        if not HumanoidRootPart then
+                            SafeDebugPrint("HumanoidRootPart not found for " .. LocalPlayer.Name)
+                        else
+                            SafeDebugPrint("HumanoidRootPart initialized for " .. LocalPlayer.Name)
+                        end
+                    else
+                        SafeDebugPrint("Humanoid not found for " .. LocalPlayer.Name)
+                    end
+                end
+            end
+
+            if LocalPlayer.Character then
+                InitializeHumanoid()
+            end
+
+            LocalPlayer.CharacterAdded:Connect(InitializeHumanoid)
+
+            local kenConfiguration = {
+                Main = {
+                    Combat = {
+                        AttackAura = false,
+                        AutoParry = false
+                    },
+                    Farm = {
+                        KillFarm = false,
+                        AutoUltimate = true
+                    }
+                },
+                Player = {
+                    Character = {
+                        OverwriteProperties = false,
+                        WalkSpeed = 50,
+                        JumpPower = 50
+                    }
+                }
+            }
+
+            local Functions = {}
+
+            function Functions.BestTarget(MaxDistance)
+                MaxDistance = MaxDistance or math.huge
+                local Target = nil
+                local MinKills = math.huge
+
+                for _, v in pairs(Players:GetPlayers()) do
+                    if v ~= LocalPlayer and v.Character and v.Character:FindFirstChild("Humanoid") and v.Character.Humanoid.Health > 0 then
+                        local rootPart = v.Character:FindFirstChild("HumanoidRootPart")
+                        if rootPart then
+                            local distance = (LocalPlayer.Character.HumanoidRootPart.Position - rootPart.Position).Magnitude
+                            local kills = v:GetAttribute("Kills") or 0
+
+                            if distance < MaxDistance and kills < MinKills then
+                                Target = v
+                                MaxDistance = distance
+                                MinKills = kills
+                            end
+                        end
+                    end
+                end
+
+                SafeDebugPrint("Best target found: " .. (Target and Target.Name or "None"))
+                return Target
+            end
+
+            function Functions.UseAbility(Ability)
+                if not LocalPlayer.Character then
+                    return
+                end
+                local Tool = LocalPlayer.Backpack:FindFirstChild(Ability)
+                if Tool then
+                    SafeDebugPrint("Using ability: " .. Ability)
+                    LocalPlayer.Character.Communicate:FireServer(
+                        {
+                            Tool = Tool,
+                            Goal = "Console Move",
+                            ToolName = tostring(Ability)
+                        }
+                    )
+                else
+                    SafeDebugPrint("Ability not found: " .. Ability)
+                end
+            end
+
+            function Functions.RandomAbility()
+                if not LocalPlayer.PlayerGui:FindFirstChild("Hotbar") then
+                    return nil
+                end
+                local Hotbar = LocalPlayer.PlayerGui.Hotbar.Backpack.Hotbar
+                local Abilities = {}
+
+                for _, v in pairs(Hotbar:GetChildren()) do
+                    if v.ClassName ~= "UIListLayout" and v.Visible and v.Base.ToolName.Text ~= "N/A" and not v.Base:FindFirstChild("Cooldown") then
+                        table.insert(Abilities, v)
+                    end
+                end
+
+                if #Abilities > 0 then
+                    local RandomAbility = Abilities[math.random(1, #Abilities)]
+                    return RandomAbility.Base.ToolName.Text
+                else
+                    SafeDebugPrint("No available abilities")
+                    return nil
+                end
+            end
+
+            function Functions.ActivateUltimate()
+                local UltimateBar = LocalPlayer:GetAttribute("Ultimate") or 0
+                if UltimateBar >= 100 then
+                    LocalPlayer.Character.Communicate:FireServer(
+                        {
+                            MoveDirection = Vector3.new(0, 0, 0),
+                            Key = Enum.KeyCode.G,
+                            Goal = "KeyPress"
+                        }
+                    )
+                    SafeDebugPrint("Ultimate activated")
+                else
+                    SafeDebugPrint("Ultimate not ready: " .. UltimateBar .. "%")
+                end
+            end
+
+            function Functions.TeleportUnderPlayer(player)
+                if not player.Character then
+                    return
+                end
+                local rootPart = player.Character:FindFirstChild("HumanoidRootPart")
+                if rootPart and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                    local targetCFrame = rootPart.CFrame * CFrame.new(0, -5, 0)
+                    LocalPlayer.Character:SetPrimaryPartCFrame(targetCFrame)
+                    SafeDebugPrint("Teleported under player: " .. player.Name)
+                else
+                    SafeDebugPrint("Failed to teleport under player: " .. player.Name)
+                end
+            end
+
+local gnDropdown = TabHandles.gn:Dropdown({
+    Title = "地图传送",
+    Values = { "地图", "山脉", "安全港", "秘密房间1", "秘密房间2" },
+    Value = "地图",
+    Callback = function(option)
+                            if option == "地图" then
+                            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(63.4928513, 440.505829, -92.9229507)
+                        elseif option == "山脉" then
+                            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(253.515198, 699.103455, 420.533813)
+                        elseif option == "安全港" then
+                            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-774.454834, -137.237228, 126.384216)
+                        elseif option == "秘密房间1" then
+                            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-62, 29, 20338)
+                        elseif option == "秘密房间2" then
+                            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(1068, 133, 23015)
+                        end
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = "你已选择: "..option,
+            Duration = 2
+        })
+    end
+})
+
+local TPYW
+
+TabHandles.gn:Button({
+    Title = "设置传送位置",
+    Icon = "bell",
+    Callback = function()
+    TPYW = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = "已设置",
+            Icon = "bell",
+            Duration = 3
+        })
+    end
+})
+
+TabHandles.gn:Button({
+    Title = "传送至设置位置",
+    Icon = "bell",
+    Callback = function()
+                        if TPYW then
+                        game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = TPYW
+                        end
+        WindUI:Notify({
+            Title = "FLOKIV2：",
+            Content = "已传送",
+            Icon = "bell",
+            Duration = 3
+        })
+    end
+})
+
+TabHandles.gn:Toggle({
+    Title = "好友白名单",
+    Value = false,
+    Callback = function(state)
+        BCXZJHYT = state
+    end
+})
+
+TabHandles.gn:Divider()
+
+local AUTO_TRASH_MASTER = false
+
+TabHandles.gn:Toggle({
+    Title = "自动拾取垃圾桶攻击",
+    Value = false,
+    Callback = function(state)
+        AUTO_TRASH_MASTER = state
+
+                        if state then
+                            task.spawn(
+                                function()
+                                    local Players = game:GetService("Players")
+                                    local Workspace = game:GetService("Workspace")
+                                    local RunService = game:GetService("RunService")
+                                    local TRASH_RANGE = 15
+                                    local PLAYER_RANGE = 100
+                                    local PICKUP_DISTANCE = 2
+                                    local ATTACK_DISTANCE = 2
+                                    local HEIGHT_OFFSET = 3
+                                    local localPlayer = Players.LocalPlayer
+                                    local character, rootPart, humanoid
+
+                                    local function updateCharacter()
+                                        character = localPlayer.Character
+                                        if character then
+                                            rootPart = character:FindFirstChild("HumanoidRootPart")
+                                            humanoid = character:FindFirstChildOfClass("Humanoid")
+                                        else
+                                            rootPart = nil
+                                            humanoid = nil
+                                        end
+                                    end
+
+                                    updateCharacter()
+                                    localPlayer.CharacterAdded:Connect(updateCharacter)
+
+                                    local function getTrashPart(trashModel)
+                                        return trashModel:FindFirstChild("Handle") or trashModel:FindFirstChild("MainPart") or trashModel:FindFirstChild("TrashCan") or trashModel.PrimaryPart or trashModel:FindFirstChildWhichIsA("BasePart")
+                                    end
+
+                                    local function performAction(action)
+                                        if AUTO_TRASH_MASTER and character then
+                                            local communicate = character:FindFirstChild("Communicate")
+                                            if communicate then
+                                                communicate:FireServer({["Goal"] = action})
+                                            end
+                                        end
+                                    end
+
+                                    local function calculateOffsetPosition(targetPos, referencePos)
+                                        local direction = (targetPos - referencePos).Unit
+                                        direction = Vector3.new(direction.X, 0, direction.Z).Unit
+
+                                        if direction.Magnitude < 0.1 then
+                                            direction = Vector3.new(math.random(), 0, math.random()).Unit
+                                        end
+
+                                        return targetPos + (direction * PICKUP_DISTANCE)
+                                    end
+
+                                    local function calculateBehindPosition(targetRoot)
+                                        local lookVector = targetRoot.CFrame.LookVector
+                                        lookVector = Vector3.new(lookVector.X, 0, lookVector.Z).Unit
+
+                                        return targetRoot.Position - (lookVector * ATTACK_DISTANCE)
+                                    end
+
+                                    local function findNearestPlayer()
+                                        if not rootPart then
+                                            return nil, nil
+                                        end
+
+                                        local nearestPlayer = nil
+                                        local nearestDistance = math.huge
+                                        local targetPosition = nil
+
+                                        for _, targetPlayer in ipairs(Players:GetPlayers()) do
+                                            if targetPlayer ~= localPlayer and targetPlayer.Character then
+                                                local targetChar = targetPlayer.Character
+                                                local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+                                                local targetHum = targetChar:FindFirstChildOfClass("Humanoid")
+
+                                                if targetRoot and targetHum and targetHum.Health > 0 then
+                                                    local distance = (rootPart.Position - targetRoot.Position).Magnitude
+                                                    if distance <= PLAYER_RANGE and distance < nearestDistance then
+                                                        nearestDistance = distance
+                                                        nearestPlayer = targetPlayer
+                                                        targetPosition = calculateBehindPosition(targetRoot)
+                                                    end
+                                                end
+                                            end
+                                        end
+
+                                        return nearestPlayer, targetPosition
+                                    end
+
+                                    local function teleportTo(position, faceTarget)
+                                        if rootPart and AUTO_TRASH_MASTER then
+                                            local raycastParams = RaycastParams.new()
+                                            raycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+                                            raycastParams.FilterDescendantsInstances = {character}
+
+                                            local groundPosition = position
+                                            local ray = Workspace:Raycast(position + Vector3.new(0, 10, 0), Vector3.new(0, -20, 0), raycastParams)
+                                            if ray and ray.Position then
+                                                groundPosition = ray.Position + Vector3.new(0, HEIGHT_OFFSET, 0)
+                                            else
+                                                groundPosition = position + Vector3.new(0, HEIGHT_OFFSET, 0)
+                                            end
+
+                                            if faceTarget then
+                                                local lookVector = (faceTarget - groundPosition).Unit
+                                                rootPart.CFrame = CFrame.new(groundPosition, groundPosition + lookVector)
+                                            else
+                                                rootPart.CFrame = CFrame.new(groundPosition)
+                                            end
+                                        end
+                                    end
+
+                                    while AUTO_TRASH_MASTER and game:GetService("RunService").Heartbeat:Wait() do
+                                        pcall(
+                                            function()
+                                                updateCharacter()
+                                                if not character or not rootPart or not humanoid or humanoid.Health <= 0 then
+                                                    task.wait(1)
+                                                    return
+                                                end
+
+                                                if not character:GetAttribute("HasTrashcan") then
+                                                    local trashFolder = Workspace:FindFirstChild("Trash") or (Workspace:FindFirstChild("Map") and Workspace.Map:FindFirstChild("Trash"))
+
+                                                    if not trashFolder then
+                                                        task.wait(1)
+                                                        return
+                                                    end
+
+                                                    local nearestTrash, nearestDistance, trashPosition
+                                                    for _, trashModel in ipairs(trashFolder:GetChildren()) do
+                                                        if trashModel:IsA("Model") then
+                                                            local trashPart = getTrashPart(trashModel)
+                                                            if trashPart then
+                                                                local distance = (rootPart.Position - trashPart.Position).Magnitude
+                                                                if distance <= TRASH_RANGE and (not nearestDistance or distance < nearestDistance) then
+                                                                    nearestTrash = trashModel
+                                                                    nearestDistance = distance
+                                                                    trashPosition = trashPart.Position
+                                                                end
+                                                            end
+                                                        end
+                                                    end
+
+                                                    if nearestTrash and trashPosition then
+                                                        local offsetPosition = calculateOffsetPosition(trashPosition, rootPart.Position)
+
+                                                        teleportTo(offsetPosition, trashPosition)
+                                                        task.wait(0.2)
+
+                                                        local direction = (trashPosition - rootPart.Position).Unit
+                                                        local lookVector = Vector3.new(direction.X, 0, direction.Z).Unit
+                                                        if lookVector.Magnitude > 0.1 then
+                                                            rootPart.CFrame = CFrame.new(rootPart.Position, rootPart.Position + lookVector)
+                                                        end
+
+                                                        performAction("LeftClick")
+                                                        task.wait(0.15)
+                                                        performAction("LeftClickRelease")
+
+                                                        local waitTime = 0
+                                                        while waitTime < 2 and AUTO_TRASH_MASTER do
+                                                            if character:GetAttribute("HasTrashcan") then
+                                                                SafeDebugPrint("成功拾取垃圾桶")
+                                                                break
+                                                            end
+                                                            task.wait(0.1)
+                                                            waitTime = waitTime + 0.1
+                                                        end
+                                                    else
+                                                        task.wait(1)
+                                                    end
+                                                else
+                                                    local nearestPlayer, behindPos = findNearestPlayer()
+
+                                                    if nearestPlayer and behindPos then
+                                                        local targetChar = nearestPlayer.Character
+                                                        local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+
+                                                        if not targetRoot then
+                                                            task.wait(0.5)
+                                                            return
+                                                        end
+
+                                                        teleportTo(behindPos, targetRoot.Position)
+                                                        task.wait(0.2)
+
+                                                        local direction = (targetRoot.Position - rootPart.Position).Unit
+                                                        local lookVector = Vector3.new(direction.X, 0, direction.Z).Unit
+                                                        if lookVector.Magnitude > 0.1 then
+                                                            rootPart.CFrame = CFrame.new(rootPart.Position, rootPart.Position + lookVector)
+                                                        end
+
+                                                        performAction("LeftClick")
+                                                        task.wait(0.1)
+                                                        performAction("LeftClickRelease")
+
+                                                        SafeDebugPrint("攻击玩家: " .. nearestPlayer.Name)
+
+                                                        task.wait(1.5)
+                                                    else
+                                                        SafeDebugPrint("未找到可攻击玩家")
+                                                        task.wait(1)
+                                                    end
+                                                end
+                                            end
+                                        )
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+TabHandles.gn:Divider()
+
+local attackAuraConnection
+
+TabHandles.gn:Toggle({
+    Title = "自动攻击最近玩家",
+    Value = false,
+    Callback = function(state)
+        kenConfiguration.Main.Combat.AttackAura = state
+                        SafeDebugPrint("自动攻击: " .. tostring(state))
+
+                        if attackAuraConnection then
+                            attackAuraConnection:Disconnect()
+                            attackAuraConnection = nil
+                        end
+
+                        if state then
+                            attackAuraConnection =
+                                RunService.RenderStepped:Connect(
+                                function()
+                                    if not kenConfiguration.Main.Combat.AttackAura then
+                                        return
+                                    end
+                                    if not HumanoidRootPart or not LocalPlayer.Character then
+                                        return
+                                    end
+
+                                    local NearestTarget = Functions.BestTarget(5)
+                                    if NearestTarget then
+                                        Functions.TeleportUnderPlayer(NearestTarget)
+                                        local RandomAbility = Functions.RandomAbility()
+                                        if RandomAbility then
+                                            Functions.UseAbility(RandomAbility)
+                                        else
+                                            if kenConfiguration.Main.Farm.AutoUltimate then
+                                                Functions.ActivateUltimate()
+                                            end
+                                        end
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+local killFarmConnection
+
+TabHandles.gn:Toggle({
+    Title = "自动战斗",
+    Value = false,
+    Callback = function(state)
+        kenConfiguration.Main.Farm.KillFarm = state
+                        SafeDebugPrint("杀戮光环: " .. tostring(state))
+
+                        if killFarmConnection then
+                            killFarmConnection:Disconnect()
+                            killFarmConnection = nil
+                        end
+
+                        if state then
+                            killFarmConnection =
+                                RunService.RenderStepped:Connect(
+                                function()
+                                    if not kenConfiguration.Main.Farm.KillFarm then
+                                        return
+                                    end
+                                    if not HumanoidRootPart or not LocalPlayer.Character then
+                                        return
+                                    end
+
+                                    local BestTarget = Functions.BestTarget()
+                                    if BestTarget then
+                                        Functions.TeleportUnderPlayer(BestTarget)
+                                        local RandomAbility = Functions.RandomAbility()
+                                        if RandomAbility then
+                                            Functions.UseAbility(RandomAbility)
+                                        else
+                                            if kenConfiguration.Main.Farm.AutoUltimate then
+                                                Functions.ActivateUltimate()
+                                            end
+                                        end
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+local ZDGJT = false
+
+TabHandles.gn:Toggle({
+    Title = "自动攻击",
+    Value = false,
+    Callback = function(state)
+        ZDGJT = state
+                        if state then
+                            task.spawn(
+                                function()
+                                    while ZDGJT and task.wait(0.3) do
+                                        if Character then
+                                            local communicate = Character:FindFirstChild("Communicate")
+                                            if communicate then
+                                                communicate:FireServer({["Goal"] = "LeftClick"})
+                                                task.wait(0.05)
+                                                communicate:FireServer({["Goal"] = "LeftClickRelease"})
+                                            end
+                                        end
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+TabHandles.gn:Toggle({
+    Title = "自动觉醒",
+    Value = false,
+    Callback = function(state)
+                        kenConfiguration.Main.Farm.AutoUltimate = state
+                        SafeDebugPrint("自动终极技能: " .. tostring(state))
+    end
+})
+
+local ELZRCSXKT = false
+
+TabHandles.gn:Toggle({
+    Title = "将敌方传送至虚空",
+    Desc = "仅“英雄猎人”角色二技能",
+    Value = false,
+    Callback = function(state)
+        ELZRCSXKT = state
+
+                        local Players = game:GetService("Players")
+                        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+                        local UserInputService = game:GetService("UserInputService")
+                        local LocalPlayer = Players.LocalPlayer
+                        local Backpack = LocalPlayer:WaitForChild("Backpack")
+                        local targetToolName = "Lethal Whirlwind Stream"
+                        if state then
+                            Backpack.ChildAdded:Connect(
+                                function(tool)
+                                    if ELZRCSXKT and tool:IsA("Tool") and tool.Name == targetToolName then
+                                        tool.Equipped:Connect(
+                                            function()
+                                                local A = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame
+                                                task.wait(1)
+                                                game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-62, 29, 20338)
+                                                task.wait(3)
+                                                game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame = A
+                                            end
+                                        )
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+local ZDNLJTT = false
+
+TabHandles.gn:Toggle({
+    Title = "自动拿垃圾桶",
+    Value = false,
+    Callback = function(state)
+        ZDNLJTT = state
+                        if state then
+                            task.spawn(
+                                function()
+                                    local Players = game:GetService("Players")
+                                    local Workspace = game:GetService("Workspace")
+                                    local TRASH_RANGE = 5
+
+                                    while ZDNLJTT and task.wait(0.1) do
+                                        pcall(
+                                            function()
+                                                local localPlayer = Players.LocalPlayer
+                                                local character = localPlayer.Character
+
+                                                if character then
+                                                    local humanoid = character:FindFirstChild("Humanoid")
+                                                    local rootPart = character:FindFirstChild("HumanoidRootPart")
+                                                    local trashFolder = Workspace:FindFirstChild("Trash") or (Workspace:FindFirstChild("Map") and Workspace.Map:FindFirstChild("Trash"))
+
+                                                    if trashFolder and rootPart then
+                                                        local nearestTrash = nil
+                                                        local nearestDistance = math.huge
+
+                                                        for _, trashModel in pairs(trashFolder:GetChildren()) do
+                                                            if trashModel:IsA("Model") then
+                                                                local trashPosition = trashModel:GetPivot().Position
+                                                                local distance = (rootPart.Position - trashPosition).Magnitude
+
+                                                                if distance <= TRASH_RANGE and distance < nearestDistance then
+                                                                    nearestDistance = distance
+                                                                    nearestTrash = trashModel
+                                                                end
+                                                            end
+                                                        end
+
+                                                        if nearestTrash then
+                                                            local trashPosition = nearestTrash:GetPivot().Position
+                                                            local direction = (trashPosition - rootPart.Position).Unit
+
+                                                            local lookVector = Vector3.new(direction.X, 0, direction.Z).Unit
+                                                            rootPart.CFrame = CFrame.lookAt(rootPart.Position, rootPart.Position + lookVector)
+
+                                                            local communicate = character:FindFirstChild("Communicate")
+                                                            if communicate and character:GetAttribute("HasTrashcan") == false then
+                                                                communicate:FireServer({["Goal"] = "LeftClick"})
+                                                                task.wait(0.05)
+                                                                communicate:FireServer({["Goal"] = "LeftClickRelease"})
+                                                            end
+                                                        end
+                                                    end
+                                                end
+                                            end
+                                        )
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+local awdawdwaT = false
+
+TabHandles.gn:Toggle({
+    Title = "屏蔽冲刺后摇",
+    Desc = "仅电脑，或使用键盘脚本",
+    Value = false,
+    Callback = function(state)
+        awdawdwaT = state
+
+                        local plr = game:GetService("Players").LocalPlayer
+                        local uis = game:GetService("UserInputService")
+                        local isMobile = uis.TouchEnabled
+
+                        getgenv()._TempestAlreadyRan = true
+
+                        local frontDashArgs = {
+                            [1] = {
+                                Dash = Enum.KeyCode.W,
+                                Key = Enum.KeyCode.Q,
+                                Goal = "KeyPress"
+                            }
+                        }
+
+                        local function frontDash()
+                            if plr.Character then
+                                local communicate = plr.Character:FindFirstChild("Communicate")
+                                if communicate then
+                                    communicate:FireServer(unpack(frontDashArgs))
+                                end
+                            end
+                        end
+
+                        local function stopAnimation(char, animationId)
+                            local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+                            if humanoid then
+                                local animator = humanoid:FindFirstChildWhichIsA("Animator")
+                                if animator then
+                                    for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+                                        if track.Animation and track.Animation.AnimationId == "rbxassetid://" .. tostring(animationId) then
+                                            track:Stop()
+                                        end
+                                    end
+                                end
+                            end
+                        end
+
+                        local function isAnimationRunning(char, animationId)
+                            local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+                            if humanoid then
+                                local animator = humanoid:FindFirstChildWhichIsA("Animator")
+                                if animator then
+                                    for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+                                        if track.Animation and track.Animation.AnimationId == "rbxassetid://" .. tostring(animationId) then
+                                            return true
+                                        end
+                                    end
+                                end
+                            end
+                            return false
+                        end
+
+                        local function getMovementAngle(hrp, moveDirection)
+                            if moveDirection.Magnitude == 0 then
+                                return 0
+                            end
+
+                            local relativeMoveDir = hrp.CFrame:VectorToObjectSpace(moveDirection)
+                            local angle = math.deg(math.atan2(relativeMoveDir.Z, relativeMoveDir.X))
+
+                            return (angle + 360) % 360
+                        end
+
+                        local inputBeganConnections = {}
+                        local characterAddedConnections = {}
+                        local dashButtonConnections = {}
+
+                        local function setupNoEndlagDash()
+                            if not plr.Character then
+                                return
+                            end
+
+                            local connection =
+                                uis.InputBegan:Connect(
+                                function(input, t)
+                                    if t then
+                                        return
+                                    end
+
+                                    if awdawdwaT and input.KeyCode == Enum.KeyCode.Q and not uis:IsKeyDown(Enum.KeyCode.D) and not uis:IsKeyDown(Enum.KeyCode.A) and not uis:IsKeyDown(Enum.KeyCode.S) and plr.Character:FindFirstChild("UsedDash") then
+                                        frontDash()
+                                    end
+                                end
+                            )
+
+                            table.insert(inputBeganConnections, connection)
+
+                            local destroyConn =
+                                plr.Character.Destroying:Connect(
+                                function()
+                                    for i, conn in ipairs(inputBeganConnections) do
+                                        if conn == connection then
+                                            conn:Disconnect()
+                                            table.remove(inputBeganConnections, i)
+                                            break
+                                        end
+                                    end
+                                    destroyConn:Disconnect()
+                                end
+                            )
+                        end
+
+                        local function setupEmoteDash()
+                            if not plr.Character then
+                                return
+                            end
+
+                            local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+                            if not hrp then
+                                return
+                            end
+
+                            local connection =
+                                uis.InputBegan:Connect(
+                                function(input, t)
+                                    if t then
+                                        return
+                                    end
+
+                                    if awdawdwaT and input.KeyCode == Enum.KeyCode.Q and not uis:IsKeyDown(Enum.KeyCode.W) and not uis:IsKeyDown(Enum.KeyCode.S) and not isAnimationRunning(plr.Character, 10491993682) then
+                                        local vel = hrp:FindFirstChild("dodgevelocity")
+                                        if vel then
+                                            vel:Destroy()
+                                            stopAnimation(plr.Character, 10480793962)
+                                            stopAnimation(plr.Character, 10480796021)
+                                        end
+                                    end
+                                end
+                            )
+
+                            table.insert(inputBeganConnections, connection)
+
+                            local destroyConn =
+                                plr.Character.Destroying:Connect(
+                                function()
+                                    for i, conn in ipairs(inputBeganConnections) do
+                                        if conn == connection then
+                                            conn:Disconnect()
+                                            table.remove(inputBeganConnections, i)
+                                            break
+                                        end
+                                    end
+                                    destroyConn:Disconnect()
+                                end
+                            )
+                        end
+
+                        local function setupMobileDash()
+                            if not isMobile or not plr.Character then
+                                return
+                            end
+
+                            local dashButton
+                            local playerGui = plr:FindFirstChild("PlayerGui")
+                            if playerGui then
+                                local touchGui = playerGui:FindFirstChild("TouchGui")
+                                if touchGui then
+                                    local controlFrame = touchGui:FindFirstChild("TouchControlFrame")
+                                    if controlFrame then
+                                        local jumpButton = controlFrame:FindFirstChild("JumpButton")
+                                        if jumpButton then
+                                            dashButton = jumpButton:FindFirstChild("DashButton")
+                                        end
+                                    end
+                                end
+                            end
+
+                            if dashButton then
+                                local connection =
+                                    dashButton.MouseButton1Down:Connect(
+                                    function()
+                                        if not awdawdwaT or not plr.Character then
+                                            return
+                                        end
+
+                                        local hum = plr.Character:FindFirstChild("Humanoid")
+                                        local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+
+                                        if not hum or not hrp then
+                                            return
+                                        end
+
+                                        local angle = getMovementAngle(hrp, hum.MoveDirection)
+                                        local directionResult = nil
+
+                                        if angle == 0 then
+                                            directionResult = "front"
+                                        elseif angle >= 315 or angle < 45 then
+                                            directionResult = "right"
+                                        elseif angle >= 135 and angle < 225 then
+                                            directionResult = "left"
+                                        elseif angle >= 45 and angle < 135 then
+                                            directionResult = "back"
+                                        elseif angle >= 225 and angle < 315 then
+                                            directionResult = "front"
+                                        end
+
+                                        if awdawdwaT and directionResult == "front" and not plr.Character:FindFirstChild("Freeze") and not plr.Character:FindFirstChild("Slowed") and not plr.Character:FindFirstChild("WallCombo") then
+                                            frontDash()
+                                        end
+
+                                        if awdawdwaT and (directionResult == "left" or directionResult == "right") and not isAnimationRunning(plr.Character, 10491993682) then
+                                            local vel = hrp:FindFirstChild("dodgevelocity")
+
+                                            if vel then
+                                                vel:Destroy()
+                                                stopAnimation(plr.Character, 10480793962)
+                                                stopAnimation(plr.Character, 10480796021)
+                                            end
+                                        end
+                                    end
+                                )
+
+                                table.insert(dashButtonConnections, connection)
+
+                                local destroyConn =
+                                    plr.Character.Destroying:Connect(
+                                    function()
+                                        for i, conn in ipairs(dashButtonConnections) do
+                                            if conn == connection then
+                                                conn:Disconnect()
+                                                table.remove(dashButtonConnections, i)
+                                                break
+                                            end
+                                        end
+                                        destroyConn:Disconnect()
+                                    end
+                                )
+                            end
+                        end
+
+                        local function cleanupConnections()
+                            for _, conn in ipairs(inputBeganConnections) do
+                                conn:Disconnect()
+                            end
+                            for _, conn in ipairs(characterAddedConnections) do
+                                conn:Disconnect()
+                            end
+                            for _, conn in ipairs(dashButtonConnections) do
+                                conn:Disconnect()
+                            end
+
+                            inputBeganConnections = {}
+                            characterAddedConnections = {}
+                            dashButtonConnections = {}
+                        end
+
+                        if state then
+                            if plr.Character then
+                                setupNoEndlagDash()
+                                setupEmoteDash()
+
+                                if isMobile then
+                                    setupMobileDash()
+                                end
+                            end
+
+                            local charAddedConn1 = plr.CharacterAdded:Connect(setupNoEndlagDash)
+                            local charAddedConn2 = plr.CharacterAdded:Connect(setupEmoteDash)
+
+                            table.insert(characterAddedConnections, charAddedConn1)
+                            table.insert(characterAddedConnections, charAddedConn2)
+
+                            if isMobile then
+                                local dashButtonConn =
+                                    plr.PlayerGui.DescendantAdded:Connect(
+                                    function(d)
+                                        if d.Name == "DashButton" and plr.Character then
+                                            setupMobileDash()
+                                        end
+                                    end
+                                )
+
+                                table.insert(characterAddedConnections, dashButtonConn)
+                            end
+                        else
+                            cleanupConnections()
+                        end
+    end
+})
+
+local ZDFYT = false
+            local Settings = {
+                Autoparry = {
+                    Toggle = ZDFYT,
+                    Range = 25,
+                    Delay = 0,
+                    Fov = 180,
+                    Facing = false,
+                    Dodgerange = 3,
+                    Aimhelper = false
+                }
+            }
+
+            local anims = {
+                ["rbxassetid://10469493270"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://10469630950"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://10469639222"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://10469643643"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13532562418"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13532600125"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13532604085"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13294471966"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13491635433"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13296577783"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13295919399"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13295936866"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13370310513"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13390230973"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13378751717"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13378708199"] = {[1] = 0, [2] = 0.30},
+                ["rbxassetid://13500000000"] = {[1] = 0, [2] = 0.35},
+                ["rbxassetid://13500000001"] = {[1] = 0.1, [2] = 0.4},
+                ["rbxassetid://13500000002"] = {[1] = 0.05, [2] = 0.35},
+                abilities = {}
+            }
+
+            local dodges = {
+                ["rbxassetid://10479335397"] = {[1] = 0, [2] = 0.50},
+                ["rbxassetid://13380255751"] = {[1] = 0, [2] = 0.50},
+                ["rbxassetid://13500000003"] = {[1] = 0, [2] = 0.55},
+                ["rbxassetid://13500000004"] = {[1] = 0.1, [2] = 0.6}
+            }
+
+            local barrages = {
+                ["rbxassetid://10466974800"] = {[1] = 0.20, [2] = 1.80},
+                ["rbxassetid://12534735382"] = {[1] = 0.20, [2] = 1.80},
+                ["rbxassetid://13500000005"] = {[1] = 0.15, [2] = 1.75},
+                ["rbxassetid://13500000006"] = {[1] = 0.25, [2] = 1.85}
+            }
+
+            local abilities = {
+                ["rbxassetid://10468665991"] = {[1] = 0.15, [2] = 0.60},
+                ["rbxassetid://13376869471"] = {[1] = 0.05, [2] = 1},
+                ["rbxassetid://13376962659"] = {[1] = 0, [2] = 2},
+                ["rbxassetid://12296882427"] = {[1] = 0.05, [2] = 1},
+                ["rbxassetid://13309500827"] = {[1] = 0.05, [2] = 1},
+                ["rbxassetid://13365849295"] = {[1] = 0, [2] = 1},
+                ["rbxassetid://13377153603"] = {[1] = 0, [2] = 1},
+                ["rbxassetid://12509505723"] = {[1] = 0.09, [2] = 2},
+                ["rbxassetid://13500000007"] = {[1] = 0.1, [2] = 0.65},
+                ["rbxassetid://13500000008"] = {[1] = 0.05, [2] = 1.1}
+            }
+
+            local closestplr, anim, plrDirection, unit, value, dodge
+            local cd = false
+            local parryCooldown = 0.2
+
+            local Players = game:GetService("Players")
+            local LocalPlayer = Players.LocalPlayer
+
+            local function GetCharacterParts(char)
+                if not char then
+                    return nil, nil, nil
+                end
+                local root = char:FindFirstChild("HumanoidRootPart")
+                local humanoid = char:FindFirstChildOfClass("Humanoid")
+                local head = char:FindFirstChild("Head")
+                return root, humanoid, head
+            end
+
+            function closest()
+                local closestPlayers = {}
+                local localChar = LocalPlayer.Character
+                local localRoot, localHumanoid = GetCharacterParts(localChar)
+
+                if not localRoot or not localHumanoid or localHumanoid.Health <= 0 then
+                    return closestPlayers
+                end
+
+                local myPosition = localRoot.Position
+
+                for _, player in ipairs(Players:GetPlayers()) do
+                    if player ~= LocalPlayer then
+                        local char = player.Character
+                        local theirRoot, theirHumanoid = GetCharacterParts(char)
+
+                        if theirRoot and theirHumanoid and theirHumanoid.Health > 0 then
+                            local distance = (myPosition - theirRoot.Position).Magnitude
+                            if distance < Settings.Autoparry.Range then
+                                table.insert(closestPlayers, player)
+                            end
+                        end
+                    end
+                end
+
+                table.sort(
+                    closestPlayers,
+                    function(a, b)
+                        local aRoot = GetCharacterParts(a.Character)
+                        local bRoot = GetCharacterParts(b.Character)
+                        if not aRoot or not bRoot then
+                            return false
+                        end
+                        return (myPosition - aRoot.Position).Magnitude < (myPosition - bRoot.Position).Magnitude
+                    end
+                )
+
+                return closestPlayers
+            end
+
+            function attackchecker()
+                local char = LocalPlayer.Character
+                if not char then
+                    return false
+                end
+
+                local humanoid = char:FindFirstChildOfClass("Humanoid")
+                if not humanoid or humanoid.Health <= 0 then
+                    return false
+                end
+
+                local animator = humanoid:FindFirstChild("Animator")
+                if not animator then
+                    return false
+                end
+
+                for _, animTrack in ipairs(animator:GetPlayingAnimationTracks()) do
+                    local animId = animTrack.Animation and animTrack.Animation.AnimationId
+                    if animId then
+                        if anims[animId] or dodges[animId] or abilities[animId] or barrages[animId] then
+                            return true
+                        end
+                    end
+                end
+
+                return false
+            end
+
+            function isfacing(enemyChar)
+                if not Settings.Autoparry.Toggle then
+                    return false
+                end
+                if not Settings.Autoparry.Facing then
+                    return true
+                end
+
+                local localChar = LocalPlayer.Character
+                local enemyHead = enemyChar and enemyChar:FindFirstChild("Head")
+                local localHead = localChar and localChar:FindFirstChild("Head")
+
+                if not localHead or not enemyHead then
+                    return false
+                end
+
+                plrDirection = localHead.CFrame.LookVector
+                unit = (enemyHead.CFrame.p - localHead.CFrame.p).Unit
+                value = math.pow((plrDirection - unit).Magnitude / 2, 2)
+
+                return value < (Settings.Autoparry.Fov / 360)
+            end
+
+            function allowed(enemyChar)
+                if not enemyChar then
+                    return false
+                end
+
+                local localChar = LocalPlayer.Character
+                if not localChar then
+                    return false
+                end
+
+                if localChar:FindFirstChild("M1ing") then
+                    return false
+                end
+                if attackchecker() then
+                    return false
+                end
+
+                return isfacing(enemyChar)
+            end
+
+            local durations = {
+                ["anim"] = 0.3,
+                ["dodge"] = 0.9,
+                ["barrage"] = 0.9,
+                ["ability"] = 0.6
+            }
+
+            function def(action)
+                if cd then
+                    return
+                end
+                task.wait(Settings.Autoparry.Delay)
+
+                cd = true
+                local char = LocalPlayer.Character
+                if char and char:FindFirstChild("Communicate") then
+                    char.Communicate:FireServer({["Goal"] = "KeyPress", ["Key"] = Enum.KeyCode.F})
+                end
+
+                task.wait(durations[action])
+
+                if char and char:FindFirstChild("Communicate") then
+                    char.Communicate:FireServer({["Goal"] = "KeyRelease", ["Key"] = Enum.KeyCode.F})
+                end
+
+                cd = false
+            end
+
+            function lookat(enemyChar)
+                if not Settings.Autoparry.Aimhelper then
+                    return
+                end
+
+                local localChar = LocalPlayer.Character
+                if not localChar then
+                    return
+                end
+
+                local localRoot = localChar:FindFirstChild("HumanoidRootPart")
+                local enemyRoot = enemyChar and enemyChar:FindFirstChild("HumanoidRootPart")
+
+                if localRoot and enemyRoot then
+                    localRoot.CFrame = CFrame.lookAt(localRoot.Position, enemyRoot.Position)
+                end
+            end
+
+            function parry()
+                local closestPlayers = closest()
+
+                for _, player in ipairs(closestPlayers) do
+                    if not Settings.Autoparry.Toggle then
+                        break
+                    end
+
+                    local enemyChar = player.Character
+                    if not enemyChar then
+                        continue
+                    end
+
+                    local enemyRoot, enemyHumanoid = GetCharacterParts(enemyChar)
+                    if not enemyRoot or not enemyHumanoid or enemyHumanoid.Health <= 0 then
+                        continue
+                    end
+
+                    local animator = enemyHumanoid:FindFirstChild("Animator")
+                    if not animator then
+                        continue
+                    end
+
+                    if not allowed(enemyChar) then
+                        continue
+                    end
+
+                    for _, animTrack in ipairs(animator:GetPlayingAnimationTracks()) do
+                        if not Settings.Autoparry.Toggle then
+                            break
+                        end
+
+                        local animId = animTrack.Animation and animTrack.Animation.AnimationId
+                        local animData = anims[animId]
+                        local dodgeData = dodges[animId]
+                        local abilityData = abilities[animId]
+                        local barrageData = barrages[animId]
+
+                        local timePos = animTrack.TimePosition
+
+                        if animData and timePos >= animData[1] and timePos <= animData[2] then
+                            task.spawn(
+                                function()
+                                    def("anim")
+                                    lookat(enemyChar)
+                                end
+                            )
+                            task.wait(parryCooldown)
+                            break
+                        elseif dodgeData and timePos >= dodgeData[1] and timePos <= dodgeData[2] then
+                            task.spawn(
+                                function()
+                                    def("dodge")
+                                    lookat(enemyChar)
+                                end
+                            )
+                            task.wait(parryCooldown)
+                            break
+                        elseif barrageData and timePos >= barrageData[1] and timePos <= barrageData[2] then
+                            task.spawn(
+                                function()
+                                    def("barrage")
+                                    lookat(enemyChar)
+                                end
+                            )
+                            task.wait(parryCooldown)
+                            break
+                        elseif abilityData and timePos >= abilityData[1] and timePos <= abilityData[2] then
+                            task.spawn(
+                                function()
+                                    def("ability")
+                                    lookat(enemyChar)
+                                end
+                            )
+                            task.wait(parryCooldown)
+                            break
+                        end
+
+                    end
+                end
+            end
+
+TabHandles.gn:Toggle({
+    Title = "自动格挡",
+    Value = false,
+    Callback = function(state)
+        Settings.Autoparry.Toggle = state
+                        if state then
+                            task.spawn(
+                                function()
+                                    while Settings.Autoparry.Toggle do
+                                        pcall(parry)
+                                        task.wait(0.05)
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+local YCDSHYT = false
+
+TabHandles.gn:Toggle({
+    Title = "屏蔽攻击四下后摇",
+    Value = false,
+    Callback = function(state)
+        YCDSHYT = state
+                        if state then
+                            task.spawn(
+                                function()
+                                    while YCDSHYT and task.wait(0.1) do
+                                        pcall(
+                                            function()
+                                                local Freeze = LocalPlayer.Character:FindFirstChild("Freeze")
+                                                if Freeze then
+                                                    Freeze:Destroy()
+                                                end
+                                                local ComboStun = LocalPlayer.Character:FindFirstChild("ComboStun")
+                                                if ComboStun then
+                                                    ComboStun:Destroy()
+                                                end
+                                            end
+                                        )
+                                    end
+                                end
+                            )
+                        end
+    end
+})
+
+TabHandles.gn:Input({
+    Title = "修改击杀数",
+    Desc = "仅你可见",
+    Value = "",
+    Type = "Input",
+    Placeholder = "",
+    Callback = function(input)
+        pcall(
+                            function()
+                                game:GetService("Players").LocalPlayer.leaderstats.Kills.Value = tonumber(input) or 0
+                            end
+                        )
+    end
+})
+
+TabHandles.gn:Input({
+    Title = "修改总击杀数",
+    Desc = "仅你可见",
+    Value = "",
+    Type = "Input",
+    Placeholder = "",
+    Callback = function(input)
+        pcall(
+                            function()
+                                game:GetService("Players").LocalPlayer.leaderstats["Total Kills"].Value = tonumber(input) or 0
+                            end
+                        )
+    end
+})
+
+TabHandles.Appearance:Paragraph({
+    Title = "自定义界面",
+    Desc = "个性化您的体验",
+    Image = "palette",
+    ImageSize = 20,
+    Color = "White"
+})
+
+local themes = {}
+for themeName, _ in pairs(WindUI:GetThemes()) do
+    table.insert(themes, themeName)
+end
+table.sort(themes)
+
+local themeDropdown = TabHandles.Appearance:Dropdown({
+    Title = "主题选择",
+    Values = themes,
+    Value = "Dark",
+    Callback = function(theme)
+        WindUI:SetTheme(theme)
+        WindUI:Notify({
+            Title = "主题应用",
+            Content = theme,
+            Icon = "palette",
+            Duration = 2
+        })
+    end
+})
+
+local transparencySlider = TabHandles.Appearance:Slider({
+    Title = "透明度",
+    Value = { 
+        Min = 0,
+        Max = 1,
+        Default = 0.2,
+    },
+    Step = 0.1,
+    Callback = function(value)
+        Window:ToggleTransparency(tonumber(value) > 0)
+        WindUI.TransparencyValue = tonumber(value)
+    end
+})
+
+TabHandles.Appearance:Toggle({
+    Title = "启用黑色主题",
+    Desc = "使用黑色调主题方案",
+    Value = true,
+    Callback = function(state)
+        WindUI:SetTheme(state and "Dark" or "Light")
+        themeDropdown:Select(state and "Dark" or "Light")
+    end
+})
+
+TabHandles.Appearance:Button({
+    Title = "创建新主题",
+    Icon = "plus",
+    Callback = function()
+        Window:Dialog({
+            Title = "创建主题",
+            Content = "此功能很快就会推出",
+            Buttons = {
+                {
+                    Title = "确认",
+                    Variant = "Primary"
+                }
+            }
+        })
+    end
+})
+
+TabHandles.Config:Paragraph({
+    Title = "配置管理",
+    Desc = "保存你的设置",
+    Image = "save",
+    ImageSize = 20,
+    Color = "White"
+})
+
+local configName = "default"
+local configFile = nil
+local MyPlayerData = {
+    name = "Player1",
+    level = 1,
+    inventory = { "sword", "shield", "potion" }
+}
+
+TabHandles.Config:Input({
+    Title = "配置名称",
+    Value = configName,
+    Callback = function(value)
+        configName = value
+    end
+})
+
+local ConfigManager = Window.ConfigManager
+if ConfigManager then
+    ConfigManager:Init(Window)
+    
+    TabHandles.Config:Button({
+        Title = "保存配置",
+        Icon = "save",
+        Variant = "Primary",
+        Callback = function()
+            configFile = ConfigManager:CreateConfig(configName)
+            
+            configFile:Register("featureToggle", featureToggle)
+            configFile:Register("intensitySlider", intensitySlider)
+            configFile:Register("modeDropdown", modeDropdown)
+            configFile:Register("themeDropdown", themeDropdown)
+            configFile:Register("transparencySlider", transparencySlider)
+            
+            configFile:Set("playerData", MyPlayerData)
+            configFile:Set("lastSave", os.date("%Y-%m-%d %H:%M:%S"))
+            
+            if configFile:Save() then
+                WindUI:Notify({ 
+                    Title = "保存配置", 
+                    Content = "保存为："..configName,
+                    Icon = "check",
+                    Duration = 3
+                })
+            else
+                WindUI:Notify({ 
+                    Title = "错误", 
+                    Content = "保存失败",
+                    Icon = "x",
+                    Duration = 3
+                })
+            end
+        end
+    })
+
+    TabHandles.Config:Button({
+        Title = "加载配置",
+        Icon = "folder",
+        Callback = function()
+            configFile = ConfigManager:CreateConfig(configName)
+            local loadedData = configFile:Load()
+            
+            if loadedData then
+                if loadedData.playerData then
+                    MyPlayerData = loadedData.playerData
+                end
+                
+                local lastSave = loadedData.lastSave or "Unknown"
+                WindUI:Notify({ 
+                    Title = "加载配置", 
+                    Content = "正在加载："..configName.."\n上次保存："..lastSave,
+                    Icon = "refresh-cw",
+                    Duration = 5
+                })
+                
+                TabHandles.Config:Paragraph({
+                    Title = "玩家数据",
+                    Desc = string.format("名字: %s\n等级: %d\n库存: %s", 
+                        MyPlayerData.name, 
+                        MyPlayerData.level, 
+                        table.concat(MyPlayerData.inventory, ", "))
+                })
+            else
+                WindUI:Notify({ 
+                    Title = "错误", 
+                    Content = "加载失败",
+                    Icon = "x",
+                    Duration = 3
+                })
+            end
+        end
+    })
+else
+    TabHandles.Config:Paragraph({
+        Title = "配置管理不可用",
+        Desc = "此功能需要配置管理",
+        Image = "alert-triangle",
+        ImageSize = 20,
+        Color = "White"
+    })
+end
